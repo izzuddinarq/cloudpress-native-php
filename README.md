@@ -4,25 +4,25 @@ CloudPress adalah website blog profesional berbasis PHP native dan MySQL. Proyek
 
 ## Fitur
 
-- Beranda profesional dengan statistik artikel.
-- Daftar artikel terbaru.
-- Detail artikel dengan komentar.
-- Kategori artikel.
-- Pencarian artikel.
-- Login admin.
-- Dashboard admin.
-- CRUD artikel.
-- CRUD kategori.
-- Upload cover artikel.
-- Endpoint health check untuk ALB.
-- Database MySQL dengan tabel user, kategori, artikel, dan komentar.
+* Beranda profesional dengan statistik artikel.
+* Daftar artikel terbaru.
+* Detail artikel dengan komentar.
+* Kategori artikel.
+* Pencarian artikel.
+* Login admin.
+* Dashboard admin.
+* CRUD artikel.
+* CRUD kategori.
+* Upload cover artikel.
+* Endpoint health check untuk ALB.
+* Database MySQL dengan tabel user, kategori, artikel, dan komentar.
 
 ## Stack
 
-- PHP 8.1 atau lebih baru.
-- MySQL 8 atau MariaDB 10.
-- PDO prepared statement.
-- HTML, CSS, JavaScript tanpa framework.
+* PHP 8.1 atau lebih baru.
+* MySQL 8 atau MariaDB 10.
+* PDO prepared statement.
+* HTML, CSS, JavaScript tanpa framework.
 
 ## Struktur Folder
 
@@ -60,12 +60,12 @@ cp .env.example .env
 2. Edit `.env` sesuai konfigurasi MySQL lokal.
 
 ```env
-APP_URL="http://localhost/cloudpress-native-php/public"
-DB_HOST="127.0.0.1"
-DB_PORT="3306"
-DB_NAME="cloudpress"
-DB_USER="root"
-DB_PASS=""
+APP\_URL="http://localhost/cloudpress-native-php/public"
+DB\_HOST="127.0.0.1"
+DB\_PORT="3306"
+DB\_NAME="cloudpress"
+DB\_USER="root"
+DB\_PASS=""
 ```
 
 3. Import database.
@@ -96,10 +96,10 @@ Password: Admin123!
 
 ## Endpoint Penting
 
-- `/index.php` untuk halaman utama.
-- `/login.php` untuk login admin.
-- `/dashboard.php` untuk admin.
-- `/health.php` untuk health check ALB.
+* `/index.php` untuk halaman utama.
+* `/login.php` untuk login admin.
+* `/dashboard.php` untuk admin.
+* `/health.php` untuk health check ALB.
 
 ## Rencana Deploy AWS
 
@@ -116,9 +116,17 @@ Layanan AWS yang digunakan:
 
 ## Catatan Keamanan
 
-- Query database memakai PDO prepared statement.
-- Password memakai `password_hash` dan `password_verify`.
-- Form penting memakai CSRF token.
-- File upload dibatasi JPG, PNG, dan WEBP.
-- Secret tidak boleh masuk ke Git.
-- Saat deploy, database harus berada di private subnet.
+* Query database memakai PDO prepared statement.
+* Password memakai `password\_hash` dan `password\_verify`.
+* Form penting memakai CSRF token.
+* File upload dibatasi JPG, PNG, dan WEBP.
+* Secret tidak boleh masuk ke Git.
+* Saat deploy, database harus berada di private subnet.
+
+
+\## Anggota Kelompok
+
+
+
+
+
