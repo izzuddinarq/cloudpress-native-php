@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#eef4ff"/>
+  <circle cx="240" cy="180" r="90" fill="#d8e7ff"/>
+  <path d="M120 580 430 280l190 190 120-110 340 220H120Z" fill="#bdd4ff"/>
+  <text x="600" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#1f3b73">CloudPress</text>
+</svg>
