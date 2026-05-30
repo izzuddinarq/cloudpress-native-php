@@ -1,0 +1,9 @@
+aws_region       = "ap-southeast-1"
+project_name     = "cloudpress"
+environment      = "dev"
+key_name         = "cloudpress-key"
+instance_type    = "t3.micro"
+
+# Ganti dengan IP publik kamu.
+# Cek di browser: https://checkip.amazonaws.com
+allowed_ssh_cidr = "ISI_IP_KAMU/32"
