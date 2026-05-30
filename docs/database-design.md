@@ -1,72 +1,78 @@
-# Desain Database
+# Desain Database CloudPress Native PHP
 
-## Ringkasan
+## Database
 
-Database memakai MySQL. Tabel utama terdiri dari users, categories, posts, dan comments.
-
-## Relasi
+Nama database:
 
 ```text
-users 1..n posts
-categories 1..n posts
-posts 1..n comments
+cloudpress
 ```
 
-## Tabel users
+## Tabel
 
-Menyimpan akun admin dan editor.
+### 1. users
+
+Menyimpan akun admin.
 
 | Kolom | Tipe | Keterangan |
 |---|---|---|
-| id | BIGINT | Primary key. |
-| name | VARCHAR | Nama user. |
-| email | VARCHAR | Email unik. |
-| password_hash | VARCHAR | Password hasil hashing. |
-| role | ENUM | admin atau editor. |
-| created_at | TIMESTAMP | Waktu dibuat. |
+| id | INT | Primary key |
+| name | VARCHAR | Nama admin |
+| email | VARCHAR | Email login |
+| password | VARCHAR | Password hash |
+| created_at | TIMESTAMP | Waktu dibuat |
 
-## Tabel categories
+### 2. categories
 
 Menyimpan kategori artikel.
 
 | Kolom | Tipe | Keterangan |
 |---|---|---|
-| id | BIGINT | Primary key. |
-| name | VARCHAR | Nama kategori. |
-| slug | VARCHAR | Slug unik. |
-| description | VARCHAR | Deskripsi kategori. |
-| created_at | TIMESTAMP | Waktu dibuat. |
+| id | INT | Primary key |
+| name | VARCHAR | Nama kategori |
+| slug | VARCHAR | URL slug |
+| description | TEXT | Deskripsi kategori |
+| created_at | TIMESTAMP | Waktu dibuat |
 
-## Tabel posts
+### 3. posts
 
 Menyimpan artikel blog.
 
 | Kolom | Tipe | Keterangan |
 |---|---|---|
-| id | BIGINT | Primary key. |
-| user_id | BIGINT | Penulis artikel. |
-| category_id | BIGINT | Kategori artikel. |
-| title | VARCHAR | Judul artikel. |
-| slug | VARCHAR | URL artikel. |
-| excerpt | VARCHAR | Ringkasan artikel. |
-| content | TEXT | Isi artikel. |
-| cover_image | VARCHAR | Nama file gambar. |
-| status | ENUM | draft atau published. |
-| views | INT | Jumlah view. |
-| published_at | DATETIME | Tanggal publish. |
-| created_at | TIMESTAMP | Waktu dibuat. |
-| updated_at | TIMESTAMP | Waktu diperbarui. |
+| id | INT | Primary key |
+| category_id | INT | Relasi ke categories |
+| title | VARCHAR | Judul artikel |
+| slug | VARCHAR | URL slug |
+| excerpt | TEXT | Ringkasan artikel |
+| body | TEXT | Isi artikel |
+| cover_image | VARCHAR | Path gambar |
+| status | VARCHAR | draft atau published |
+| created_at | TIMESTAMP | Waktu dibuat |
 
-## Tabel comments
+### 4. comments
 
-Menyimpan komentar pengunjung.
+Menyimpan komentar pembaca.
 
 | Kolom | Tipe | Keterangan |
 |---|---|---|
-| id | BIGINT | Primary key. |
-| post_id | BIGINT | Artikel terkait. |
-| name | VARCHAR | Nama komentator. |
-| email | VARCHAR | Email komentator. |
-| content | TEXT | Isi komentar. |
-| status | ENUM | pending, approved, atau spam. |
-| created_at | TIMESTAMP | Waktu dibuat. |
+| id | INT | Primary key |
+| post_id | INT | Relasi ke posts |
+| name | VARCHAR | Nama pengirim |
+| email | VARCHAR | Email pengirim |
+| body | TEXT | Isi komentar |
+| status | VARCHAR | pending atau approved |
+| created_at | TIMESTAMP | Waktu dibuat |
+
+## Relasi
+
+1. categories memiliki banyak posts.
+2. posts memiliki banyak comments.
+3. comments terkait ke satu post.
+
+## Catatan Keamanan
+
+1. Password admin disimpan dalam bentuk hash.
+2. Input komentar divalidasi sebelum disimpan.
+3. Query database memakai prepared statement.
+4. Kredensial database tidak disimpan di repository.
