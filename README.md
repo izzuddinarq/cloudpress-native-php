@@ -124,7 +124,7 @@ Layanan AWS yang digunakan:
 * Saat deploy, database harus berada di private subnet.
 
 
-\## Anggota Kelompok
+## Anggota Kelompok
 
 
 
